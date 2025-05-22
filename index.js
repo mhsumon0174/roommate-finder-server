@@ -38,7 +38,10 @@ app.get('/roommates',async(req,res)=>{
 const result=await roommatesCollection.find().toArray()
 res.send(result)
 })
-
+app.get('/roommates/featured',async(req,res)=>{
+  const result=await roommatesCollection.find({availability: "Available"}).limit(6).toArray()
+res.send(result)
+})
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });

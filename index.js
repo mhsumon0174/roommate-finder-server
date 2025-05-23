@@ -47,8 +47,19 @@ app.get('/roommates/:id',async(req,res)=>{
   const id=req.params.id;
   const query={_id:new ObjectId(id)}
   const result=await roommatesCollection.findOne(query);
+  console.log(query);
+  
   res.send(result);
 })
+app.get('/mylisting/:email',async(req,res)=>{
+  const email=req.params.email;
+  const query={email:email}
+  console.log(query);
+  
+  const result=await roommatesCollection.find(query).toArray();
+  res.send(result);
+})
+
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });

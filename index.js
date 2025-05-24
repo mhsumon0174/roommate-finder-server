@@ -27,11 +27,22 @@ async function run() {
       .db("roommatesDB")
       .collection("roommates");
     app.post("/roommates", async (req, res) => {
-      const data = req.body;
+      const userData = req.body;
+      const data={
+        ...userData,like:0
+      }
 
       const result = await roommatesCollection.insertOne(data);
       res.send(result);
     });
+    app.patch('/roommates/:id/like', async (req, res) => {
+  const id = req.params.id;
+  const query={ _id: new ObjectId(id) };
+  const updatedDoc={ $inc: { like: 1 } };
+    const result = await roommatesCollection.updateOne(query,updatedDoc);
+    res.send(result);
+  
+  });
     app.get("/roommates", async (req, res) => {
       const result = await roommatesCollection.find().toArray();
       res.send(result);

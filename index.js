@@ -50,7 +50,7 @@ async function run() {
 
     app.get("/roommates/featured", async (req, res) => {
       const result = await roommatesCollection
-        .find({ availability: "Available" })
+        .find({ availability: "available" })
         .limit(6)
         .toArray();
       res.send(result);
